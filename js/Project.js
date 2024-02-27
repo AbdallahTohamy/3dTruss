@@ -614,19 +614,18 @@ var memberforce=Area*ME/Lenght*(
 
 )
 console.log(From +" to " +To +" = "+memberforce);
-$(".ForcesOutput").append( '<div class=""><div class="col-12">\n' +
-    '                <div class="row">\n' +
-    '                  <div class="col-12 mb-4 font-weight-bold text-center">\n' +
-    '                   Force in link '+links+' between '+From+' and '+To+' Joints is\n' +
-    '                  </div>\n' +
-    '                  <div class="col-md-12 mb-3">\n' +
-    '                    <h4> '+memberforce+' </h4>\n' +
-    '\n' +
-    '                  </div>\n' +
-    '                </div>\n' +
-    '\n' +
-    '              </div>\n' +
-  '</div>')
+$(".ForcesOutput").append(`
+    <div class="force-output-container">
+      <div class="row">
+        <div class="col-12 mb-4 force-output-title">
+          Force in link ${links} between ${From} and ${To} Joints is
+        </div>
+        <div class="col-md-12 mb-3 force-output-value">
+          <h4>${memberforce}</h4>
+        </div>
+      </div>
+    </div>
+  `);
 }
 }
 
