@@ -405,9 +405,9 @@ $(document).ready(function () {
     var exists = false;
     if ($(".joint").length > 0) {
       $(".joint").each(function (index) {
-        var x = parseInt($(this).find("[id='X" + index + "']").attr('data-value'));
-        var y = parseInt($(this).find("[id^='Y" + index + "']").attr('data-value'));
-        var z = parseInt($(this).find("[id^='Z" + index + "']").attr('data-value'));
+        var x = parseInt($("#X" + index + "").attr("data-value"))
+        var y = parseInt($("#Y" + index + "").attr("data-value"))
+        var z = parseInt($("#Z" + index + "").attr("data-value"))
         if (x == X && y == Y && z == Z) {
           exists = true;
           return false; // Break the loop
@@ -510,13 +510,13 @@ $(document).ready(function () {
     $(".Links").append('<div class="Link Link' + index + ' row">' +
       '  <div class="col-6">' +
       '    <div class="row">' +
-      '      <div class="col-12 mb-4 font-weight-bold text-center">' +
+      '      <div class="col-12 d-flex  mb-4 font-weight-bold text-center">' +
       '        Member ' + index + ' between' +
       '      </div>' +
-      '      <div class="col-md-6 mb-3" data-joint="' + memberStart + '" id="MemberStart' + index + '">' +
+      '      <div class="col-md-6 border border-info text-center mb-3" data-joint="' + memberStart + '" id="MemberStart' + index + '">' +
       '        Joint No.: ' + memberStart +
       '      </div>' +
-      '      <div class="col-md-6 mb-3" data-joint="' + memberEnd + '" id="MemberEnd' + index + '">' +
+      '      <div class="col-md-6 border border-info text-center mb-3 " data-joint="' + memberEnd + '" id="MemberEnd' + index + '">' +
       '        Joint No.: ' + memberEnd +
       '      </div>' +
       '    </div>' +
@@ -526,10 +526,10 @@ $(document).ready(function () {
       '      <div class="col-12 mb-4 d-flex justify-content-center font-weight-bold text-center">' +
       '        Member ' + index + ' properties' +
       '      </div>' +
-      '      <div class="col-md-6 mb-3" id="Area' + index + '" data-value="' + area + '">' +
+      '      <div class="col-md-6 border border-info text-center mb-3" id="Area' + index + '" data-value="' + area + '">' +
       '        Member Area: ' + area +
       '      </div>' +
-      '      <div class="col-md-6 mb-3" id="ME' + index + '" data-value="' + modulusOfElasticity + '">' +
+      '      <div class="col-md-6 border border-info text-center mb-3" id="ME' + index + '" data-value="' + modulusOfElasticity + '">' +
       '        Member modulus of elasticity: ' + modulusOfElasticity +
       '      </div>' +
       '    </div>' +
@@ -1535,7 +1535,7 @@ END TABLE DATA
 
     } else {
       alert("Joint Loads Will be added to Load Case 'DEAD'.");
-      exportToSAP2000
+      exportToSAP2000()
     }
 
   })
