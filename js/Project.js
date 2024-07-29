@@ -1631,57 +1631,57 @@ END TABLE DATA
   // document.getElementById('export-btn').addEventListener('click', exportToSAP2000);
 
   // ------- for develop only ------//
-  Mainindex++
-  addJoint(Mainindex, 0, 0, 0, 0, 0, 0, 1)
-  ToggleFixed(Mainindex)
-  nodes.push(createNode(0, 0, 0, 1, 0, 0, 0));
+  // Mainindex++
+  // addJoint(Mainindex, 0, 0, 0, 0, 0, 0, 1)
+  // ToggleFixed(Mainindex)
+  // nodes.push(createNode(0, 0, 0, 1, 0, 0, 0));
 
-  Mainindex++
-  addJoint(Mainindex, 4, 0, 0, 0, 0, 0, 1)
-  nodes.push(createNode(4, 0, 0, 1, 0, 0, 0));
+  // Mainindex++
+  // addJoint(Mainindex, 4, 0, 0, 0, 0, 0, 1)
+  // nodes.push(createNode(4, 0, 0, 1, 0, 0, 0));
 
-  ToggleFixed(Mainindex)
+  // ToggleFixed(Mainindex)
 
-  Mainindex++
-  addJoint(Mainindex, 2, 2, 4, 8, 0, -10, 0)
-  nodes.push(createNode(2, 2, 4, 0, 8, 0, -10));
-  ToggleFixed(Mainindex)
+  // Mainindex++
+  // addJoint(Mainindex, 2, 2, 4, 8, 0, -10, 0)
+  // nodes.push(createNode(2, 2, 4, 0, 8, 0, -10));
+  // ToggleFixed(Mainindex)
 
-  Mainindex++
-  addJoint(Mainindex, 4, 4, 0, 0, 0, 0, 1)
-  nodes.push(createNode(4, 4, 0, 1, 0, 0, 0));
-  ToggleFixed(Mainindex)
-  Mainindex++
-  addJoint(Mainindex, 0, 4, 0, 0, 0, 0, 1)
-  nodes.push(createNode(0, 4, 0, 1, 0, 0, 0));
-  ToggleFixed(Mainindex)
+  // Mainindex++
+  // addJoint(Mainindex, 4, 4, 0, 0, 0, 0, 1)
+  // nodes.push(createNode(4, 4, 0, 1, 0, 0, 0));
+  // ToggleFixed(Mainindex)
+  // Mainindex++
+  // addJoint(Mainindex, 0, 4, 0, 0, 0, 0, 1)
+  // nodes.push(createNode(0, 4, 0, 1, 0, 0, 0));
+  // ToggleFixed(Mainindex)
 
-  Linkindex++
+  // Linkindex++
 
-  addLink(Linkindex, 1, 3, 1, 1)
-  setTimeout(() => {
-    createMember(1 - 1, 3 - 1);
+  // addLink(Linkindex, 1, 3, 1, 1)
+  // setTimeout(() => {
+  //   createMember(1 - 1, 3 - 1);
 
-  }, 1000)
-  Linkindex++
+  // }, 1000)
+  // Linkindex++
 
-  addLink(Linkindex, 2, 3, 1, 1)
-  Linkindex++
-  setTimeout(() => {
-    createMember(2 - 1, 3 - 1);
+  // addLink(Linkindex, 2, 3, 1, 1)
+  // Linkindex++
+  // setTimeout(() => {
+  //   createMember(2 - 1, 3 - 1);
 
-  }, 1000)
-  addLink(Linkindex, 4, 3, 1, 1)
-  Linkindex++
-  setTimeout(() => {
-    createMember(4 - 1, 3 - 1);
+  // }, 1000)
+  // addLink(Linkindex, 4, 3, 1, 1)
+  // Linkindex++
+  // setTimeout(() => {
+  //   createMember(4 - 1, 3 - 1);
 
-  }, 1000)
-  addLink(Linkindex, 5, 3, 1, 1)
-  setTimeout(() => {
-    createMember(5 - 1, 3 - 1);
+  // }, 1000)
+  // addLink(Linkindex, 5, 3, 1, 1)
+  // setTimeout(() => {
+  //   createMember(5 - 1, 3 - 1);
 
-  }, 1000)
+  // }, 1000)
   // Function to add joints and create nodes in 3D space
   // Function to add joints and nodes
   // function addJointsAndNodes() {
