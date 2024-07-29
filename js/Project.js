@@ -335,7 +335,7 @@ $(document).ready(function () {
       '      <div class="col-12 mb-4 d-flex justify-content-between font-weight-bold text-center">' +
       '       <p class="w-100 mb-0"> Joint ' + index + ' Forces </p>' +
       '      </div>' +
-      '      <div class="col-4 border border-info mb-3" id="ForceX' + index + '" data-value="' + forceX + '">' +
+      '      <div class="col-4 border border-info mb-3" data-condition="' + condition + '" id="ForceX' + index + '" data-value="' + forceX + '">' +
       '        Fx: ' + forceX +
       '      </div>' +
       '      <div class="col-4 border border-info mb-3" id="ForceY' + index + '" data-value="' + forceY + '">' +
@@ -811,6 +811,8 @@ $(document).ready(function () {
           // const U11 = ALlMembersArray[0].map(x => x.U11);
         }
       }
+      console.log(ALlMembersArray);
+      console.log("--------------------------------------------");
       return (ALlMembersArray)
 
     } else {
@@ -858,63 +860,104 @@ $(document).ready(function () {
     var JointForceMatrix = [];
     var currentRow = 0
     for (var i = 0; i < DOF * 3; i += 3) {
-      if ($("#ForceX" + ((i + 3) / 3)).attr("data-value") != 0) {
-        JointForceMatrix[currentRow] = [];
-        JointForceMatrix[currentRow + 1] = [];
-        JointForceMatrix[currentRow + 2] = [];
-        for (var j = 0; j < 1; j++) {
 
+      if ($("#ForceX" + ((i + 3) / 3)).attr("data-condition") != 1) {
+
+        for (var j = 0; j < 1; j++) {
+          JointForceMatrix[currentRow] = [];
+          JointForceMatrix[currentRow + 1] = [];
+          JointForceMatrix[currentRow + 2] = [];
 
           JointForceMatrix[currentRow][j] = $("#ForceX" + ((i + 3) / 3)).attr("data-value")
           JointForceMatrix[currentRow + 1][j] = $("#ForceY" + ((i + 3) / 3)).attr("data-value")
           JointForceMatrix[currentRow + 2][j] = $("#ForceZ" + ((i + 3) / 3)).attr("data-value")
         }
         currentRow += 3
+        // console.log(currentRow);
+      } else {
 
       }
 
     }
+    // JointForceMatrix[currentRow][0] = 0
+    // JointForceMatrix[currentRow + 1][0] = 0
+    // JointForceMatrix[currentRow + 2][0] = 0
+    console.log(JointForceMatrix);
+    console.log("mmmmmmmmmmmmmmmmmmmmmmmmmm");
     return JointForceMatrix
   }
-  function ReduceMatrix(matrix, DOF) {
-    const dimensions = [
-      matrix.length,
-      matrix.reduce((x, y) => Math.max(x, y.length), 0)
-    ];
-    var ReducedMatrix = [[]];
-    var currentmatrixrow = 0
-    var currentmatrixcol = 0
+  // function ReduceMatrix(matrix, DOF) {
+  //   const dimensions = [
+  //     matrix.length,
+  //     matrix.reduce((x, y) => Math.max(x, y.length), 0)
+  //   ];
+  //   var ReducedMatrix = [[]];
+  //   var currentmatrixrow = 0
+  //   var currentmatrixcol = 0
 
-    for (var i = 0; i < DOF * 3; i++) {
-      if (ReducedMatrix[currentmatrixrow].length == 0) {
-      } else {
-        currentmatrixrow++
-        currentmatrixcol = 0
-        ReducedMatrix[currentmatrixrow] = [];
-        // ReducedMatrix[currentmatrixrow].filter(elm => elm)
+  //   for (var i = 0; i < DOF * 3; i++) {
+  //     if (ReducedMatrix[currentmatrixrow].length == 0) {
+  //     } else {
+  //       currentmatrixrow++
+  //       currentmatrixcol = 0
+  //       ReducedMatrix[currentmatrixrow] = [];
+  //       // ReducedMatrix[currentmatrixrow].filter(elm => elm)
 
+  //     }
+
+  //     for (var j = 0; j < DOF * 3; j++) {
+  //       if (matrix[i][j] != "0") {
+  //         ReducedMatrix[currentmatrixrow][currentmatrixcol] = matrix[i][j]
+  //         currentmatrixcol++
+
+  //       }
+  //     }
+  //   }
+  //   for (var z = 0; z < currentmatrixrow; z++) {
+  //     var newresult = ReducedMatrix[z].filter(elm => typeof elm == "number")
+
+
+  //   }
+  //   if (ReducedMatrix[currentmatrixrow].length == 0) {
+  //     ReducedMatrix.pop()
+  //   }
+
+  //   return ReducedMatrix
+
+  // };
+  function isHingedRowOrColumn(matrix, index) {
+    return matrix[index].every(value => value === 0) &&
+      matrix.every(row => row[index] === 0);
+  }
+
+  function ReduceMatrix(matrix) {
+    const dimensions = [matrix.length, matrix[0].length];
+    var hingedIndices = [];
+
+    // Identify rows and columns that correspond to hinged joints
+    for (var i = 0; i < dimensions[0]; i++) {
+      if (isHingedRowOrColumn(matrix, i)) {
+        hingedIndices.push(i);
       }
+    }
 
-      for (var j = 0; j < DOF * 3; j++) {
-        if (matrix[i][j] != "0") {
-          ReducedMatrix[currentmatrixrow][currentmatrixcol] = matrix[i][j]
-          currentmatrixcol++
+    var ReducedMatrix = [];
 
-        }
+    // Filter out rows and columns based on the identified hingedIndices
+    for (var i = 0; i < dimensions[0]; i++) {
+      if (hingedIndices.includes(i)) continue; // Skip rows corresponding to hinged joints
+
+      var newRow = [];
+      for (var j = 0; j < dimensions[1]; j++) {
+        if (hingedIndices.includes(j)) continue; // Skip columns corresponding to hinged joints
+        newRow.push(matrix[i][j]);
       }
-    }
-    for (var z = 0; z < currentmatrixrow; z++) {
-      var newresult = ReducedMatrix[z].filter(elm => typeof elm == "number")
-
-
-    }
-    if (ReducedMatrix[currentmatrixrow].length == 0) {
-      ReducedMatrix.pop()
+      ReducedMatrix.push(newRow);
     }
 
-    return ReducedMatrix
+    return ReducedMatrix;
+  }
 
-  };
   function multiplyMatrices(m1, m2) {
     var result = [];
     for (var i = 0; i < m1.length; i++) {
@@ -937,7 +980,7 @@ $(document).ready(function () {
       AllDisplacemntMatrix[i] = [];
       AllDisplacemntMatrix[i + 1] = [];
       AllDisplacemntMatrix[i + 2] = [];
-      if ($("#ForceX" + ((i + 3) / 3)).attr("data-DFX") != 0) {
+      if ($("#ForceX" + ((i + 3) / 3)).attr("data-condition") != 1) {
 
         for (var j = 0; j < 1; j++) {
 
@@ -1148,7 +1191,54 @@ $(document).ready(function () {
       $(object).val(Math.floor((Math.random() * 100) + 1))
     })
   })
+  //   function math.inv(matrix) {
+  //     const n = matrix.length;
 
+  //     // Create an augmented matrix with the identity matrix
+  //     let augmented = matrix.map((row, i) => [...row, ...Array(n).fill(0).map((_, j) => i === j ? 1 : 0)]);
+
+  //     // Perform Gaussian elimination
+  //     for (let i = 0; i < n; i++) {
+  //         // Find the maximum value in the current column
+  //         let maxRow = i;
+  //         for (let k = i + 1; k < n; k++) {
+  //             if (Math.abs(augmented[k][i]) > Math.abs(augmented[maxRow][i])) {
+  //                 maxRow = k;
+  //             }
+  //         }
+
+  //         // Swap rows to move the maximum value to the pivot position
+  //         if (i !== maxRow) {
+  //             [augmented[i], augmented[maxRow]] = [augmented[maxRow], augmented[i]];
+  //         }
+
+  //         // Check if the matrix is singular (determinant is zero)
+  //         if (augmented[i][i] === 0) {
+  //             throw new Error('Matrix is singular and cannot be inverted');
+  //         }
+
+  //         // Normalize the pivot row
+  //         const pivot = augmented[i][i];
+  //         for (let j = 0; j < 2 * n; j++) {
+  //             augmented[i][j] /= pivot;
+  //         }
+
+  //         // Eliminate the current column from other rows
+  //         for (let k = 0; k < n; k++) {
+  //             if (k !== i) {
+  //                 const factor = augmented[k][i];
+  //                 for (let j = 0; j < 2 * n; j++) {
+  //                     augmented[k][j] -= factor * augmented[i][j];
+  //                 }
+  //             }
+  //         }
+  //     }
+
+  //     // Extract the inverse matrix from the augmented matrix
+  //     let inverse = augmented.map(row => row.slice(n));
+
+  //     return inverse;
+  // }
   $("#Calc").on('click', function () {
     if (Mainindex == 0 || Linkindex == 0) {
       alert("Please add joints and members before running.");
@@ -1157,6 +1247,7 @@ $(document).ready(function () {
     // GenerateStifnessMatrices(Linkindex,2)
     // overAllMatrix(GenerateStifnessMatrices(Linkindex),Mainindex)
     getForces(Mainindex)
+    console.log(getForces(Mainindex));
     var OVM = overAllMatrix(GenerateStifnessMatrices(Linkindex), Mainindex)
     // ReduceMatrix(OVM,Mainindex)
     //----------- Reduced Stifness Matrix ----------------//
@@ -1545,32 +1636,131 @@ END TABLE DATA
   // Mainindex++
   // addJoint(Mainindex, 0, 0, 0, 0, 0, 0, 1)
   // ToggleFixed(Mainindex)
+  // nodes.push(createNode(0, 0, 0, 1, 0, 0, 0));
 
   // Mainindex++
   // addJoint(Mainindex, 4, 0, 0, 0, 0, 0, 1)
+  // nodes.push(createNode(4, 0, 0, 1, 0, 0, 0));
+
   // ToggleFixed(Mainindex)
 
   // Mainindex++
   // addJoint(Mainindex, 2, 2, 4, 8, 0, -10, 0)
+  // nodes.push(createNode(2, 2, 4, 0, 8, 0, -10));
   // ToggleFixed(Mainindex)
 
   // Mainindex++
   // addJoint(Mainindex, 4, 4, 0, 0, 0, 0, 1)
+  // nodes.push(createNode(4, 4, 0, 1, 0, 0, 0));
   // ToggleFixed(Mainindex)
   // Mainindex++
   // addJoint(Mainindex, 0, 4, 0, 0, 0, 0, 1)
+  // nodes.push(createNode(0, 4, 0, 1, 0, 0, 0));
   // ToggleFixed(Mainindex)
 
   // Linkindex++
 
   // addLink(Linkindex, 1, 3, 1, 1)
+  // setTimeout(() => {
+  //   createMember(1 - 1, 3 - 1);
+
+  // }, 1000)
   // Linkindex++
 
   // addLink(Linkindex, 2, 3, 1, 1)
   // Linkindex++
+  // setTimeout(() => {
+  //   createMember(2 - 1, 3 - 1);
 
+  // }, 1000)
   // addLink(Linkindex, 4, 3, 1, 1)
   // Linkindex++
+  // setTimeout(() => {
+  //   createMember(4 - 1, 3 - 1);
 
+  // }, 1000)
   // addLink(Linkindex, 5, 3, 1, 1)
+  // setTimeout(() => {
+  //   createMember(5 - 1, 3 - 1);
+
+  // }, 1000)
+  // Function to add joints and create nodes in 3D space
+  // Function to add joints and nodes
+  function addJointsAndNodes() {
+    const size = 10;
+    const height = 10;
+    const layers = 3; // Reduced number of layers for better stability
+
+    for (let layer = 0; layer < layers; layer++) {
+      for (let row = 0; row < 4; row++) { // Reduced rows for simplification
+        for (let col = 0; col < 4; col++) { // Reduced columns for simplification
+          let x = col * size;
+          let y = row * size;
+          let z = layer * height;
+          Mainindex++;
+          let isFixed = (layer === 0 && (row === 0 || row === 3) && (col === 0 || col === 3) || layer === 0);
+          let Fx = 0, Fy = 0, Fz = 0;
+          if (layer === 1 && row === 1 && col === 1) Fy = -10; // Apply a force at the center
+          if (layer === 2 ) Fx = -10; // Apply a force at the center
+
+          addJoint(Mainindex, x, y, z, Fx, Fy, Fz, isFixed ? 1 : 0);
+          if (isFixed) ToggleFixed(Mainindex);
+          nodes.push(createNode(x, y, z, isFixed, Fx, Fy, Fz));
+
+        }
+      }
+    }
+  }
+
+  // Function to add links (members) between nodes
+  function addLinks() {
+    const layers = 3;
+    const nodesPerLayer = 16; // Reduced number of nodes per layer for simplicity
+
+    for (let layer = 0; layer < layers; layer++) {
+      for (let row = 0; row < 4; row++) {
+        for (let col = 0; col < 4; col++) {
+          let currentNode = layer * 16 + row * 4 + col ;
+
+          // Connect to the next column in the same row
+          if (col < 3) {
+            let nextNode = currentNode + 1;
+            addLink(Linkindex++, currentNode + 1, nextNode + 1, 1, 1);
+            setTimeout(() => createMember(currentNode, nextNode), 1000);
+          }
+
+          // Connect to the next row in the same layer
+          if (row < 3) {
+            let nextNode = currentNode + 4;
+            addLink(Linkindex++, currentNode + 1, nextNode + 1, 1, 1);
+            setTimeout(() => createMember(currentNode, nextNode), 1000);
+          }
+
+          // Connect to the next layer in the same column
+          if (layer < layers - 1) {
+            let nextNode = currentNode + 16;
+            addLink(Linkindex++, currentNode + 1, nextNode + 1, 1, 1);
+            setTimeout(() => createMember(currentNode, nextNode), 1000);
+          }
+
+          // Add diagonal members in each layer
+          if (row < 3 && col < 3) {
+            let diagonalNode1 = currentNode + 5; // Diagonal in the same layer
+            let diagonalNode2 = currentNode + 4 + 1; // Diagonal in the next layer
+            if (diagonalNode1 < (layer + 1) * 16) {
+              addLink(Linkindex++, currentNode + 1, diagonalNode1 + 1, 1, 1);
+              setTimeout(() => createMember(currentNode, diagonalNode1), 1000);
+            }
+            if (diagonalNode2 < (layer + 1) * 16) {
+              addLink(Linkindex++, currentNode + 1, diagonalNode2 + 1, 1, 1);
+              setTimeout(() => createMember(currentNode, diagonalNode2), 1000);
+            }
+          }
+        }
+      }
+    }
+  }
+  // Run the setup functions
+  addJointsAndNodes();
+  addLinks();
 })
