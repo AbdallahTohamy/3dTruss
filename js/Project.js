@@ -882,8 +882,6 @@ $(document).ready(function () {
     // JointForceMatrix[currentRow][0] = 0
     // JointForceMatrix[currentRow + 1][0] = 0
     // JointForceMatrix[currentRow + 2][0] = 0
-    console.log(JointForceMatrix);
-    console.log("mmmmmmmmmmmmmmmmmmmmmmmmmm");
     return JointForceMatrix
   }
   // function ReduceMatrix(matrix, DOF) {
@@ -1686,81 +1684,81 @@ END TABLE DATA
   // }, 1000)
   // Function to add joints and create nodes in 3D space
   // Function to add joints and nodes
-  function addJointsAndNodes() {
-    const size = 10;
-    const height = 10;
-    const layers = 3; // Reduced number of layers for better stability
+  // function addJointsAndNodes() {
+  //   const size = 10;
+  //   const height = 10;
+  //   const layers = 3; // Reduced number of layers for better stability
 
-    for (let layer = 0; layer < layers; layer++) {
-      for (let row = 0; row < 4; row++) { // Reduced rows for simplification
-        for (let col = 0; col < 4; col++) { // Reduced columns for simplification
-          let x = col * size;
-          let y = row * size;
-          let z = layer * height;
-          Mainindex++;
-          let isFixed = (layer === 0 && (row === 0 || row === 3) && (col === 0 || col === 3) || layer === 0);
-          let Fx = 0, Fy = 0, Fz = 0;
-          if (layer === 1 && row === 1 && col === 1) Fy = -10; // Apply a force at the center
-          if (layer === 2 ) Fx = -10; // Apply a force at the center
+  //   for (let layer = 0; layer < layers; layer++) {
+  //     for (let row = 0; row < 4; row++) { // Reduced rows for simplification
+  //       for (let col = 0; col < 4; col++) { // Reduced columns for simplification
+  //         let x = col * size;
+  //         let y = row * size;
+  //         let z = layer * height;
+  //         Mainindex++;
+  //         let isFixed = (layer === 0 && (row === 0 || row === 3) && (col === 0 || col === 3) || layer === 0);
+  //         let Fx = 0, Fy = 0, Fz = 0;
+  //         if (layer === 1 && row === 1 && col === 1) Fy = -10; // Apply a force at the center
+  //         if (layer === 2 ) Fx = -10; // Apply a force at the center
 
-          addJoint(Mainindex, x, y, z, Fx, Fy, Fz, isFixed ? 1 : 0);
-          if (isFixed) ToggleFixed(Mainindex);
-          nodes.push(createNode(x, y, z, isFixed, Fx, Fy, Fz));
+  //         addJoint(Mainindex, x, y, z, Fx, Fy, Fz, isFixed ? 1 : 0);
+  //         if (isFixed) ToggleFixed(Mainindex);
+  //         nodes.push(createNode(x, y, z, isFixed, Fx, Fy, Fz));
 
-        }
-      }
-    }
-  }
+  //       }
+  //     }
+  //   }
+  // }
 
-  // Function to add links (members) between nodes
-  function addLinks() {
-    const layers = 3;
-    const nodesPerLayer = 16; // Reduced number of nodes per layer for simplicity
+  // // Function to add links (members) between nodes
+  // function addLinks() {
+  //   const layers = 3;
+  //   const nodesPerLayer = 16; // Reduced number of nodes per layer for simplicity
 
-    for (let layer = 0; layer < layers; layer++) {
-      for (let row = 0; row < 4; row++) {
-        for (let col = 0; col < 4; col++) {
-          let currentNode = layer * 16 + row * 4 + col ;
+  //   for (let layer = 0; layer < layers; layer++) {
+  //     for (let row = 0; row < 4; row++) {
+  //       for (let col = 0; col < 4; col++) {
+  //         let currentNode = layer * 16 + row * 4 + col ;
 
-          // Connect to the next column in the same row
-          if (col < 3) {
-            let nextNode = currentNode + 1;
-            addLink(Linkindex++, currentNode + 1, nextNode + 1, 1, 1);
-            setTimeout(() => createMember(currentNode, nextNode), 1000);
-          }
+  //         // Connect to the next column in the same row
+  //         if (col < 3) {
+  //           let nextNode = currentNode + 1;
+  //           addLink(Linkindex++, currentNode + 1, nextNode + 1, 1, 1);
+  //           setTimeout(() => createMember(currentNode, nextNode), 1000);
+  //         }
 
-          // Connect to the next row in the same layer
-          if (row < 3) {
-            let nextNode = currentNode + 4;
-            addLink(Linkindex++, currentNode + 1, nextNode + 1, 1, 1);
-            setTimeout(() => createMember(currentNode, nextNode), 1000);
-          }
+  //         // Connect to the next row in the same layer
+  //         if (row < 3) {
+  //           let nextNode = currentNode + 4;
+  //           addLink(Linkindex++, currentNode + 1, nextNode + 1, 1, 1);
+  //           setTimeout(() => createMember(currentNode, nextNode), 1000);
+  //         }
 
-          // Connect to the next layer in the same column
-          if (layer < layers - 1) {
-            let nextNode = currentNode + 16;
-            addLink(Linkindex++, currentNode + 1, nextNode + 1, 1, 1);
-            setTimeout(() => createMember(currentNode, nextNode), 1000);
-          }
+  //         // Connect to the next layer in the same column
+  //         if (layer < layers - 1) {
+  //           let nextNode = currentNode + 16;
+  //           addLink(Linkindex++, currentNode + 1, nextNode + 1, 1, 1);
+  //           setTimeout(() => createMember(currentNode, nextNode), 1000);
+  //         }
 
-          // Add diagonal members in each layer
-          if (row < 3 && col < 3) {
-            let diagonalNode1 = currentNode + 5; // Diagonal in the same layer
-            let diagonalNode2 = currentNode + 4 + 1; // Diagonal in the next layer
-            if (diagonalNode1 < (layer + 1) * 16) {
-              addLink(Linkindex++, currentNode + 1, diagonalNode1 + 1, 1, 1);
-              setTimeout(() => createMember(currentNode, diagonalNode1), 1000);
-            }
-            if (diagonalNode2 < (layer + 1) * 16) {
-              addLink(Linkindex++, currentNode + 1, diagonalNode2 + 1, 1, 1);
-              setTimeout(() => createMember(currentNode, diagonalNode2), 1000);
-            }
-          }
-        }
-      }
-    }
-  }
-  // Run the setup functions
-  addJointsAndNodes();
-  addLinks();
+  //         // Add diagonal members in each layer
+  //         if (row < 3 && col < 3) {
+  //           let diagonalNode1 = currentNode + 5; // Diagonal in the same layer
+  //           let diagonalNode2 = currentNode + 4 + 1; // Diagonal in the next layer
+  //           if (diagonalNode1 < (layer + 1) * 16) {
+  //             addLink(Linkindex++, currentNode + 1, diagonalNode1 + 1, 1, 1);
+  //             setTimeout(() => createMember(currentNode, diagonalNode1), 1000);
+  //           }
+  //           if (diagonalNode2 < (layer + 1) * 16) {
+  //             addLink(Linkindex++, currentNode + 1, diagonalNode2 + 1, 1, 1);
+  //             setTimeout(() => createMember(currentNode, diagonalNode2), 1000);
+  //           }
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
+  // // Run the setup functions
+  // addJointsAndNodes();
+  // addLinks();
 })
